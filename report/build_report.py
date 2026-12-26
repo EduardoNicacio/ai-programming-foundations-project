@@ -21,9 +21,9 @@ OUTPUT_PATH = REPO_ROOT / "report" / "module_summary.docx"
 
 TITLE = "A Reproducible Data Workflow for New York City Short-Term Rental Listings"
 AUTHOR = "Eduardo Claudio Nicacio"
-INSTITUTION = "Udacity Institute of AI and Technology"
+INSTITUTION = "Udacity Institute of Artificial Intelligence and Technology"
 COURSE = "Master of Science in Artificial Intelligence"
-INSTRUCTOR = "John Doe"
+INSTRUCTOR = "n/a"
 DUE_DATE = "December 31, 2026"
 
 # Paragraph positions in the untouched template (0-based).
@@ -140,8 +140,8 @@ BODY_BLOCKS = [
         "The last stage is the written summary, which I wrote only after reading the executed outputs. Running "
         "python main.py executes the whole notebook from a fresh kernel and then runs the data checks; this "
         "design responds to Danchev's (2022) point that a notebook alone does not guarantee reproducibility, "
-        "and restarting the kernel and running every cell is also the final test recommended by Rule et al. "
-        "(2019).",
+        "and Rule et al. (2019) also advise regularly restarting the kernel and re-running the notebook "
+        "from top to bottom.",
     ),
     ("heading", "Key Decisions and Assumptions"),
     (
@@ -150,7 +150,7 @@ BODY_BLOCKS = [
         "from 0 to 10,000 dollars: 11 listings cost less than 10 dollars and 2,456 cost more than 350 dollars. "
         "The 11 very low prices look like data-entry errors or placeholder prices, and the very high prices "
         "are luxury or whole-property outliers that would pull every average upward. I kept the inclusive "
-        "window of 10 to 350 dollars, the same range used in my earlier pipeline project, which leaves 46,428 "
+        "window of 10 to 350 dollars, carried over from my earlier pipeline exercise, which leaves 46,428 "
         "listings and lowers the median price from 106 to 100 dollars.",
     ),
     (
@@ -184,10 +184,10 @@ BODY_BLOCKS = [
     (
         "body",
         "In the exploratory analysis I focused on price, because it is the variable my earlier pipeline "
-        "project aimed to predict and the one stakeholders asked about. Comparing price across boroughs, room "
-        "types, and their combinations answers the practical question of where, and for what kind of space, "
-        "listings cost more, while the correlation check tests whether the numeric fields alone carry a "
-        "linear signal about price.",
+        "project aimed to predict and the main outcome of interest in this report. Comparing price across "
+        "boroughs, room types, and their combinations answers the practical question of where, and for what "
+        "kind of space, listings cost more, while the correlation check tests whether the numeric fields "
+        "alone carry a linear signal about price.",
     ),
     (
         "body",
@@ -232,10 +232,11 @@ BODY_BLOCKS = [
         "consistently than geography does. In every borough an entire home or apartment has the highest "
         "median price, a private room comes second, and a shared room is cheapest: 150, 70, and 45 dollars "
         "overall. Within each room type, Manhattan has the highest median (179 dollars for an entire home or "
-        "apartment, 89 for a private room, and 68 for a shared room), and the ordering of the other boroughs "
-        "is broadly stable. The plot was designed to show whether the borough ranking in Figure 2 could be an "
-        "artifact of different room-type mixes, and the answer is that both factors matter but room type "
-        "separates prices more sharply.",
+        "apartment, 89 for a private room, and 68 for a shared room). The ordering of the other boroughs is "
+        "broadly stable for entire homes or apartments and for private rooms, while shared-room medians rest "
+        "on smaller counts and vary more. The plot was designed to show whether the borough ranking in Figure "
+        "2 could be an artifact of different room-type mixes, and the answer is that both factors matter but "
+        "room type separates prices more sharply.",
     ),
     (
         "body",
@@ -247,10 +248,10 @@ BODY_BLOCKS = [
         "the 10 to 350 dollar window, a structural zero for reviews_per_month when number_of_reviews is 0, a "
         "datetime conversion that leaves missing review dates empty, and the removal of one listing outside "
         "the bounding box. The main limitations are that the file is a single 2019 snapshot, that price is "
-        "the listed rather than the booked price, that availability_365 equal to 0 is ambiguous (a quarter of "
-        "the cleaned listings show 0 available days), and that some values such as a reviews_per_month "
-        "maximum of 58.50 and a minimum_nights maximum of 1,250 look unusual but were kept because they are "
-        "not clearly invalid.",
+        "the listed rather than the booked price, that availability_365 equal to 0 is ambiguous (36.6% of the "
+        "cleaned listings, or 17,005 of 46,427, show 0 available days), and that some values such as a "
+        "reviews_per_month maximum of 58.50 and a minimum_nights maximum of 1,250 look unusual but were kept "
+        "because they are not clearly invalid.",
     ),
     ("heading", "Responsible Practice (Bias and Data Quality)"),
     (
@@ -274,9 +275,9 @@ BODY_BLOCKS = [
     (
         "body",
         "availability_365 equal to 0 is ambiguous, because it can mean a calendar the host never filled or a "
-        "listing that is not actually offered, and a quarter of the cleaned listings show 0 available days. I "
-        "left these values unchanged rather than guessing, and I would next compare them with review activity "
-        "to see whether these listings behave like active or dormant ones.",
+        "listing that is not actually offered, and 36.6% of the cleaned listings (17,005 of 46,427) show 0 "
+        "available days. I left these values unchanged rather than guessing, and I would next compare them "
+        "with review activity to see whether these listings behave like active or dormant ones.",
     ),
     (
         "body",
@@ -317,7 +318,9 @@ BODY_BLOCKS = [
     ),
     (
         "body",
-        "The design adapts the machine learning pipeline project I completed earlier in this program. From "
+        "The design adapts a machine learning pipeline project that I completed earlier for Udacity's "
+        "Machine Learning DevOps Engineer Nanodegree "
+        "(https://github.com/EduardoNicacio/Udacity_ML-DevOps-Engineer_P2_ML_Pipeline_Rentals_NYC). From "
         "that project I kept the New York City short-term rental data, the 10 to 350 dollar price window, the "
         "bounding box, the conversion of last_review to datetime, the row-count logging, and the data checks, "
         "while leaving out its model training and pipeline tools because this project trains no models. AI "
@@ -358,7 +361,7 @@ BODY_BLOCKS = [
     (
         "body",
         "Rule et al. (2019) support modularizing code into functions, recording dependencies, using version "
-        "control, and restarting the kernel to run every cell before sharing.",
+        "control, and regularly restarting the kernel and re-running the notebook.",
     ),
     (
         "body",
