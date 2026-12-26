@@ -11,11 +11,11 @@ This checklist maps every criterion of `docs/4. Rubric.md` to the evidence in th
 - [x] Data Cleaning Functions — At least two cleaning functions defined and used; each includes a clear docstring.
   — `data_workflow.ipynb` section 3: `filter_price_range`, `filter_nyc_bounds`, `parse_review_dates`, `fill_missing_reviews_per_month`, `drop_personal_identifiers`; each has a docstring, returns a copy, logs row counts before and after, and is applied in the same section.
 - [x] Exploratory Analysis Function — At least one EDA function defined and used.
-  — `data_workflow.ipynb` section 4: `summarize_numeric`, `price_by_group`, `removal_rate_by_borough`, `correlation_with_price`, each defined and applied with output.
+  — `data_workflow.ipynb` section 4: `summarize_numeric`, `price_by_group`, `removal_rate_by_borough`, `correlation_with_price`, each defined and applied with output; an additional cell prints `availability_365 == 0` (17,005 of 46,427 listings, 36.6%).
 - [x] Visualizations — At least three visualizations using Matplotlib/Seaborn; each has a title and labeled axes.
-  — `data_workflow.ipynb` section 5: Figure 1 histogram (`figures/figure_1.png`), Figure 2 boxplot (`figures/figure_2.png`), Figure 3 bar chart (`figures/figure_3.png`); each sets a title and x/y axis labels with units.
+  — `data_workflow.ipynb` section 5: Figure 1 histogram (`figures/figure_1.png`), Figure 2 boxplot (`figures/figure_2.png`), Figure 3 bar chart (`figures/figure_3.png`); each sets x/y axis labels with units, saves the figure before `set_title`, and keeps the title in the notebook display.
 - [x] Reproducibility — A correct `requirements.txt` created using `pip freeze` is included.
-  — `requirements.txt` generated with `pip freeze`, `; sys_platform == "win32"` added to the Windows-only `pywinpty` line; installs cleanly in a fresh Python 3.13 virtual environment.
+  — `requirements.txt` generated with `pip freeze`, `; sys_platform == "win32"` added to the Windows-only `pywinpty` line; installs cleanly in a fresh Python 3.13 virtual environment; `README.md` states "Requires Python 3.12+ (tested on 3.13)".
 - [x] Cleaning Justification — `module_summary.pdf` explains why each cleaning step was necessary and which data issues it addressed.
   — `module_summary.pdf` Key Decisions and Assumptions: five paragraphs cover the price window, the single out-of-bounds listing, datetime parsing, the structural-zero review fill, and dropping `host_name`, each with the issue it addressed.
 - [x] Visualization Interpretation — `module_summary.pdf` explains what each of the three plots was designed to show and gives a brief, accurate interpretation, referring to the figures by number.
@@ -23,7 +23,7 @@ This checklist maps every criterion of `docs/4. Rubric.md` to the evidence in th
 - [x] Summary & Interpretation — `module_summary.pdf` includes a final summary of insights, patterns, assumptions and limitations in complete sentences.
   — `module_summary.pdf` Results and Interpretation closing paragraph and notebook section 6 (`## 6. Summary and Interpretation`, final Markdown cell).
 - [x] Bias Awareness — `module_summary.pdf` (Responsible Practice section) explains where cleaning or data handling could introduce bias or misleading results, and what was done or would be done next.
-  — `module_summary.pdf` Responsible Practice (Bias and Data Quality): price-cap removal rates by borough, 2019 snapshot and listed-price limits, ambiguous `availability_365 == 0`, and personal-identifier handling, each with the mitigation or next step.
+  — `module_summary.pdf` Responsible Practice (Bias and Data Quality): price-cap removal rates by borough, 2019 snapshot and listed-price limits, ambiguous `availability_365 == 0` (36.6%, 17,005 of 46,427), and personal-identifier handling, each with the mitigation or next step.
 - [x] Notebook Organization — Clear markdown section headings; runs top to bottom; first Markdown cell gives name, dataset, and 2–3 sentence description; ends with a Markdown summary in complete sentences.
   — `data_workflow.ipynb`: first cell (name, dataset link, three-sentence description), sections 1–5 with markdown headings, last cell `## 6. Summary and Interpretation`.
 - [x] Code Readability & Docstrings — Readable naming conventions; every function has a docstring.
