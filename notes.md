@@ -16,14 +16,14 @@ This checklist maps every criterion of `docs/4. Rubric.md` to the evidence in th
   — `data_workflow.ipynb` section 5: Figure 1 histogram (`figures/figure_1.png`), Figure 2 boxplot (`figures/figure_2.png`), Figure 3 bar chart (`figures/figure_3.png`); each sets a title and x/y axis labels with units.
 - [x] Reproducibility — A correct `requirements.txt` created using `pip freeze` is included.
   — `requirements.txt` generated with `pip freeze`, `; sys_platform == "win32"` added to the Windows-only `pywinpty` line; installs cleanly in a fresh Python 3.13 virtual environment.
-- [ ] Cleaning Justification — `module_summary.pdf` explains why each cleaning step was necessary and which data issues it addressed.
-  — pending report build.
-- [ ] Visualization Interpretation — `module_summary.pdf` explains what each of the three plots was designed to show and gives a brief, accurate interpretation, referring to the figures by number.
-  — pending report build.
-- [ ] Summary & Interpretation — `module_summary.pdf` includes a final summary of insights, patterns, assumptions and limitations in complete sentences.
-  — pending report build.
-- [ ] Bias Awareness — `module_summary.pdf` (Responsible Practice section) explains where cleaning or data handling could introduce bias or misleading results, and what was done or would be done next.
-  — pending report build.
+- [x] Cleaning Justification — `module_summary.pdf` explains why each cleaning step was necessary and which data issues it addressed.
+  — `module_summary.pdf` Key Decisions and Assumptions: five paragraphs cover the price window, the single out-of-bounds listing, datetime parsing, the structural-zero review fill, and dropping `host_name`, each with the issue it addressed.
+- [x] Visualization Interpretation — `module_summary.pdf` explains what each of the three plots was designed to show and gives a brief, accurate interpretation, referring to the figures by number.
+  — `module_summary.pdf` Results and Interpretation: embedded Figures 1–3, each preceded by its caption and followed by a paragraph stating what the plot was designed to show and interpreting its pattern.
+- [x] Summary & Interpretation — `module_summary.pdf` includes a final summary of insights, patterns, assumptions and limitations in complete sentences.
+  — `module_summary.pdf` Results and Interpretation closing paragraph and notebook section 6 (`## 6. Summary and Interpretation`, final Markdown cell).
+- [x] Bias Awareness — `module_summary.pdf` (Responsible Practice section) explains where cleaning or data handling could introduce bias or misleading results, and what was done or would be done next.
+  — `module_summary.pdf` Responsible Practice (Bias and Data Quality): price-cap removal rates by borough, 2019 snapshot and listed-price limits, ambiguous `availability_365 == 0`, and personal-identifier handling, each with the mitigation or next step.
 - [x] Notebook Organization — Clear markdown section headings; runs top to bottom; first Markdown cell gives name, dataset, and 2–3 sentence description; ends with a Markdown summary in complete sentences.
   — `data_workflow.ipynb`: first cell (name, dataset link, three-sentence description), sections 1–5 with markdown headings, last cell `## 6. Summary and Interpretation`.
 - [x] Code Readability & Docstrings — Readable naming conventions; every function has a docstring.
@@ -37,9 +37,9 @@ This checklist maps every criterion of `docs/4. Rubric.md` to the evidence in th
 
 ## Written Report
 
-- [ ] Written Report Structure — `module_summary.pdf` has clear headings and all required sections in order, written in complete sentences.
-  — pending report build.
-- [ ] Citations and References — APA 7 in-text citations and References section; cites the required article plus at least one other peer-reviewed source.
-  — pending report build.
-- [ ] Future Integration Reflections — 3 to 6 sentences answering all three questions, specific to this workflow and dataset.
-  — pending report build.
+- [x] Written Report Structure — `module_summary.pdf` has clear headings and all required sections in order, written in complete sentences.
+  — `module_summary.pdf` (13 pages) built from the APA 7 Word template: all nine required headings present in order, double-spaced, complete sentences.
+- [x] Citations and References — APA 7 in-text citations and References section; cites the required article plus at least one other peer-reviewed source.
+  — `module_summary.pdf`: in-text citations to Danchev (2022), Rule et al. (2019), Waskom (2021), and Dgomonov (2019); References page on its own page, alphabetical, hanging indent.
+- [x] Future Integration Reflections — 3 to 6 sentences answering all three questions, specific to this workflow and dataset.
+  — `module_summary.pdf` Future Integration Reflections: five sentences covering ML splits and leakage, neural-network preparation, and where agentic automation helps or is risky.
