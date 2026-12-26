@@ -1,0 +1,30 @@
+# Central configuration for the NYC short-term rental data workflow.
+# Every threshold, path and figure location used by the notebook, the tests
+# and the entry point is defined here; nothing is hard-coded in code.
+
+paths:
+  raw_csv: "AB_NYC_2019.csv"
+  clean_csv: "clean_listings.csv"
+  figures_dir: "figures"
+
+cleaning:
+  # Inclusive nightly price window in US dollars per night.
+  min_price: 10
+  max_price: 350
+  # NYC bounding box (inclusive).
+  nyc_longitude_min: -74.25
+  nyc_longitude_max: -73.50
+  nyc_latitude_min: 40.5
+  nyc_latitude_max: 41.2
+
+tests:
+  # Row-count bounds: min_rows < rows < max_rows.
+  min_rows: 15000
+  max_rows: 1000000
+  # KL divergence threshold for the borough distribution (clean vs raw).
+  kl_threshold: 0.2
+
+figures:
+  price_histogram: "figures/figure_1.png"
+  price_by_borough: "figures/figure_2.png"
+  price_by_borough_room_type: "figures/figure_3.png"
