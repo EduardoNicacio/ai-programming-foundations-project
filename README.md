@@ -24,6 +24,8 @@ The raw file is `AB_NYC_2019.csv`, stored in the repository root next to the not
 
 ### Install dependencies
 
+Requires Python 3.12+ (tested on 3.13)
+
 ```bash
 pip install -r requirements.txt
 ```
