@@ -21,7 +21,7 @@ OUTPUT_PATH = REPO_ROOT / "report" / "module_summary.docx"
 
 TITLE = "A Reproducible Data Workflow for New York City Short-Term Rental Listings"
 AUTHOR = "Eduardo Claudio Nicacio"
-INSTITUTION = "Udacity Institute of Artificial Intelligence and Technology"
+INSTITUTION = "Udacity Institute of AI & Technology"
 COURSE = "Master of Science in Artificial Intelligence"
 INSTRUCTOR = "n/a"
 DUE_DATE = "December 31, 2026"
@@ -94,8 +94,7 @@ BODY_BLOCKS = [
         "(minimum_nights), review activity (number_of_reviews, last_review, and reviews_per_month), and "
         "calendar availability (availability_365). My analysis focused on nightly price as the outcome and on "
         "the five boroughs and three room types as the main grouping variables. Review fields and "
-        "availability_365 were used mainly to check data quality and to describe how actively the listings "
-        "are used.",
+        "availability_365 were used mainly to check data quality.",
     ),
     ("heading", "Workflow Description"),
     (
@@ -116,8 +115,8 @@ BODY_BLOCKS = [
         "body",
         "Cleaning is organized as five small functions that each take a DataFrame, return a copy, log the row "
         "count before and after, and are followed by a note explaining why the step is needed. In order, the "
-        "notebook removes listings priced outside the inclusive 10 to 350 dollar window, removes the single "
-        "listing outside the New York City bounding box, converts last_review to a datetime column, fills "
+        "notebook removes listings priced outside the inclusive 10 to 350 dollar window, removes the one "
+        "listing just outside the New York City bounding box, converts last_review to a datetime column, fills "
         "reviews_per_month with 0 only where number_of_reviews is 0, and drops host_name. The cleaned data "
         "are written to clean_listings.csv and checked by a separate test file.",
     ),
@@ -137,11 +136,9 @@ BODY_BLOCKS = [
     ),
     (
         "body",
-        "The last stage is the written summary, which I wrote only after reading the executed outputs. Running "
-        "python main.py executes the whole notebook from a fresh kernel and then runs the data checks; this "
-        "design responds to Danchev's (2022) point that a notebook alone does not guarantee reproducibility, "
-        "and Rule et al. (2019) also advise regularly restarting the kernel and re-running the notebook "
-        "from top to bottom.",
+        "The last stage is the written summary. Running python main.py executes the whole notebook from a "
+        "fresh kernel and then runs the data checks, and Rule et al. (2019) advise regularly restarting the "
+        "kernel and re-running the notebook from top to bottom.",
     ),
     ("heading", "Key Decisions and Assumptions"),
     (
@@ -155,24 +152,23 @@ BODY_BLOCKS = [
     ),
     (
         "body",
-        "The geographic filter addressed a single bad coordinate. One listing sat outside the New York City "
-        "bounding box (longitude -74.25 to -73.50, latitude 40.5 to 41.2), where it would have broken the "
-        "boundary test and any map-based view, so the notebook removes that row and keeps 46,427 listings. "
-        "Because a single row cannot change any group pattern, I report this removal instead of hiding it.",
+        "The geographic filter uses the New York City bounding box carried over from my earlier project "
+        "(longitude -74.25 to -73.50, latitude 40.5 to 41.2). One Tottenville listing falls just below the "
+        "40.5 latitude limit. It appears legitimate, so the limit is slightly too tight; I kept it for "
+        "consistency, and the notebook removes that row and keeps 46,427 listings.",
     ),
     (
         "body",
-        "Converting last_review from text to datetime fixed a type problem rather than a value problem. "
-        "Without the conversion, no date comparison or date arithmetic is possible, so parsing the column "
-        "makes the review history usable while leaving the empty raw dates empty.",
+        "I converted last_review from text to datetime so dates can be compared, which makes the review "
+        "history usable while leaving the empty raw dates empty.",
     ),
     (
         "body",
         "The missing review values follow a pattern: last_review and reviews_per_month are missing exactly "
         "where number_of_reviews is 0, and after cleaning 9,181 listings have no reviews and no review date. "
-        "For those listings a missing monthly review rate is structurally zero, so filling it with 0 is a "
-        "factual correction rather than a guess. I left last_review empty for the same listings because "
-        "inventing a review date would create false information.",
+        "For those listings a missing monthly review rate is structurally zero, so I filled it with 0. I "
+        "left last_review empty for the same listings because inventing a review date would create false "
+        "information.",
     ),
     (
         "body",
@@ -211,19 +207,18 @@ BODY_BLOCKS = [
         "Figure 1 shows a right-skewed distribution of nightly price after cleaning. Most listings cluster "
         "between roughly 50 and 160 dollars, with the median line at 100 dollars sitting to the left of the "
         "mean of 122.54 dollars. The right tail continues to the 350 dollar cap, and a few round prices, such "
-        "as 150, 200, 250, and 300 dollars, appear as visible spikes. The plot was designed to show the "
-        "overall shape of price and to make the skew and the effect of the price window visible at a glance.",
+        "as 150, 200, 250, and 300 dollars, appear as visible spikes.",
     ),
     ("figure", ("Figure 2", "Nightly Price by Borough", "figures/figure_2.png")),
     (
         "body",
         "Figure 2 shows that the boroughs differ in both level and spread. Manhattan has the highest median "
-        "price (138 dollars) and the widest box, followed by Brooklyn (median 90 dollars), while Queens (74 "
-        "dollars), Staten Island (75 dollars), and the Bronx (65 dollars) are lower. The boxes for Staten "
-        "Island and the Bronx are much narrower, and their listing counts are small (364 and 1,072 listings), "
-        "so small differences among the three lower-priced boroughs should not be over-interpreted. "
-        "Manhattan's upper whisker reaches the 350 dollar cap, which means the top of its distribution is "
-        "shaped by the price window I chose.",
+        "price (138 dollars) and the tallest box (90 to 199 dollars), followed by Brooklyn (median 90 "
+        "dollars), while Queens (74 dollars), Staten Island (75 dollars), and the Bronx (65 dollars) are "
+        "lower. Staten Island, Queens and the Bronx have similar, shorter boxes, and Staten Island and the "
+        "Bronx also have the smallest listing counts (364 and 1,072 listings), so small differences among "
+        "the three lower-priced boroughs should not be over-interpreted. Manhattan's upper whisker reaches "
+        "the 350 dollar cap, which means the top of its distribution is shaped by the price window I chose.",
     ),
     ("figure", ("Figure 3", "Median Nightly Price by Borough and Room Type", "figures/figure_3.png")),
     (
@@ -234,9 +229,7 @@ BODY_BLOCKS = [
         "overall. Within each room type, Manhattan has the highest median (179 dollars for an entire home or "
         "apartment, 89 for a private room, and 68 for a shared room). The ordering of the other boroughs is "
         "broadly stable for entire homes or apartments and for private rooms, while shared-room medians rest "
-        "on smaller counts and vary more. The plot was designed to show whether the borough ranking in Figure "
-        "2 could be an artifact of different room-type mixes, and the answer is that both factors matter but "
-        "room type separates prices more sharply.",
+        "on smaller counts and vary more.",
     ),
     (
         "body",
@@ -324,8 +317,8 @@ BODY_BLOCKS = [
         "that project I kept the New York City short-term rental data, the 10 to 350 dollar price window, the "
         "bounding box, the conversion of last_review to datetime, the row-count logging, and the data checks, "
         "while leaving out its model training and pipeline tools because this project trains no models. AI "
-        "tools assisted with planning the project structure and drafting this report; I reviewed every "
-        "output and remain responsible for the final content.",
+        "tools (OpenCode and Claude) assisted with planning, code and drafting; I reviewed every output and "
+        "remain responsible for the final content.",
     ),
     ("heading", "Future Integration Reflections"),
     (
@@ -355,8 +348,8 @@ BODY_BLOCKS = [
     (
         "body",
         "Danchev (2022) supports the decision to integrate data, code, documentation, and visualizations in "
-        "one notebook, to pin package versions in requirements.txt, and the argument that a notebook alone "
-        "does not guarantee reproducibility, which justifies the main.py entry point and the data checks.",
+        "one notebook, to pin package versions in requirements.txt, and to run the whole workflow from a "
+        "single entry point.",
     ),
     (
         "body",
