@@ -6,13 +6,13 @@ This project is a reproducible data workflow for New York City short-term rental
 
 ## What I Built
 
-- `data_workflow.ipynb` — notebook with data loading, cleaning functions, exploratory analysis functions, three figures and a written summary
-- `config.yaml` — every threshold and path used by the notebook and the tests
-- `main.py` — runs the notebook from a fresh kernel, then runs the data checks
-- `tests/test_data.py` — data checks on the cleaned file
-- `figures/` — the three figures saved by the notebook
-- `module_summary.pdf` — written report
-- `notes.md` — completion checklist
+- `data_workflow.ipynb`: notebook with data loading, cleaning functions, exploratory analysis functions, three figures and a written summary
+- `config.yaml`: every threshold and path used by the notebook and the tests
+- `main.py`: runs the notebook from a fresh kernel, then runs the data checks
+- `tests/test_data.py`: data checks on the cleaned file
+- `figures/`: the three figures saved by the notebook
+- `module_summary.pdf`: written report
+- `notes.md`: completion checklist
 
 ## Dataset
 

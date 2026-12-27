@@ -13,13 +13,13 @@ This checklist maps every criterion of `docs/4. Rubric.md` to the evidence in th
 - [x] Exploratory Analysis Function — At least one EDA function defined and used.
   — `data_workflow.ipynb` section 4: `summarize_numeric`, `price_by_group`, `removal_rate_by_borough`, `correlation_with_price`, each defined and applied with output; an additional cell prints `availability_365 == 0` (17,005 of 46,427 listings, 36.6%).
 - [x] Visualizations — At least three visualizations using Matplotlib/Seaborn; each has a title and labeled axes.
-  — `data_workflow.ipynb` section 5: Figure 1 histogram (`figures/figure_1.png`), Figure 2 boxplot (`figures/figure_2.png`), Figure 3 bar chart (`figures/figure_3.png`); each sets x/y axis labels with units, saves the figure before `set_title`, and keeps the title in the notebook display.
+  — `data_workflow.ipynb` section 5: Figure 1 histogram (`figures/figure_1.png`), Figure 2 boxplot (`figures/figure_2.png`), Figure 3 bar chart (`figures/figure_3.png`); each figure is titled in the notebook and saved without the title for the report, with x/y axis labels and units, and the title is set after `savefig` so it stays in the notebook display.
 - [x] Reproducibility — A correct `requirements.txt` created using `pip freeze` is included.
   — `requirements.txt` generated with `pip freeze`, `; sys_platform == "win32"` added to the Windows-only `pywinpty` line; installs cleanly in a fresh Python 3.13 virtual environment; `README.md` states "Requires Python 3.12+ (tested on 3.13)".
 - [x] Cleaning Justification — `module_summary.pdf` explains why each cleaning step was necessary and which data issues it addressed.
-  — `module_summary.pdf` Key Decisions and Assumptions: five paragraphs cover the price window, the single out-of-bounds listing, datetime parsing, the structural-zero review fill, and dropping `host_name`, each with the issue it addressed.
+  — `module_summary.pdf` Key Decisions and Assumptions: five paragraphs cover the price window, the Tottenville listing just below the 40.5 latitude limit, datetime parsing, the structural-zero review fill, and dropping `host_name`, each with the issue it addressed.
 - [x] Visualization Interpretation — `module_summary.pdf` explains what each of the three plots was designed to show and gives a brief, accurate interpretation, referring to the figures by number.
-  — `module_summary.pdf` Results and Interpretation: embedded Figures 1–3, each preceded by its caption and followed by a paragraph stating what the plot was designed to show and interpreting its pattern.
+  — `module_summary.pdf` Key Decisions and Assumptions states what each plot was designed for ("Each plot was designed for one question"); Results and Interpretation embeds Figures 1–3, each with its caption and a paragraph interpreting its pattern.
 - [x] Summary & Interpretation — `module_summary.pdf` includes a final summary of insights, patterns, assumptions and limitations in complete sentences.
   — `module_summary.pdf` Results and Interpretation closing paragraph and notebook section 6 (`## 6. Summary and Interpretation`, final Markdown cell).
 - [x] Bias Awareness — `module_summary.pdf` (Responsible Practice section) explains where cleaning or data handling could introduce bias or misleading results, and what was done or would be done next.
