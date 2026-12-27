@@ -13,7 +13,7 @@ This checklist maps every criterion of `docs/4. Rubric.md` to the evidence in th
 - [x] Exploratory Analysis Function — At least one EDA function defined and used.
   — `data_workflow.ipynb` section 4: `summarize_numeric`, `price_by_group`, `removal_rate_by_borough`, `correlation_with_price`, each defined and applied with output; an additional cell prints `availability_365 == 0` (17,005 of 46,427 listings, 36.6%).
 - [x] Visualizations — At least three visualizations using Matplotlib/Seaborn; each has a title and labeled axes.
-  — `data_workflow.ipynb` section 5: Figure 1 histogram (`figures/figure_1.png`), Figure 2 boxplot (`figures/figure_2.png`), Figure 3 bar chart (`figures/figure_3.png`); each figure is titled in the notebook and saved without the title for the report, with x/y axis labels and units, and the title is set after `savefig` so it stays in the notebook display.
+  — `data_workflow.ipynb` section 5: Figure 1 histogram (`figures/figure_1.png`), Figure 2 boxplot (`figures/figure_2.png`), Figure 3 bar chart (`figures/figure_3.png`); each figure has labeled axes with units and a title in the notebook; a copy without the title is saved to `figures/`, and the title is set after `savefig` so it stays in the notebook display.
 - [x] Reproducibility — A correct `requirements.txt` created using `pip freeze` is included.
   — `requirements.txt` generated with `pip freeze`, `; sys_platform == "win32"` added to the Windows-only `pywinpty` line; installs cleanly in a fresh Python 3.13 virtual environment; `README.md` states "Requires Python 3.12+ (tested on 3.13)".
 - [x] Cleaning Justification — `module_summary.pdf` explains why each cleaning step was necessary and which data issues it addressed.
